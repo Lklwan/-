@@ -1,0 +1,66 @@
+# XcodeGen project specification
+# Run `xcodegen generate` (or `make project`) to generate TechFacts.xcodeproj
+# https://github.com/yonaskolb/XcodeGen
+
+name: TechFacts
+
+options:
+  bundleIdPrefix: com.techfacts
+  deploymentTarget:
+    iOS: "16.0"
+  generateEmptyDirectories: true
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""          # Fill in your Apple Team ID before building
+    ENABLE_BITCODE: "NO"
+    DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+
+targets:
+
+  # ── Main app ────────────────────────────────────────────────────────────────
+  TechFacts:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: TechFacts
+      - path: Shared
+    info:
+      path: TechFacts/Info.plist
+    entitlements:
+      path: TechFacts/TechFacts.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.techfacts.app
+        INFOPLIST_FILE: TechFacts/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: TechFactsWidget
+        embed: true
+
+  # ── Widget extension ─────────────────────────────────────────────────────────
+  TechFactsWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: TechFactsWidget
+      - path: Shared
+    info:
+      path: TechFactsWidget/Info.plist
+    entitlements:
+      path: TechFactsWidget/TechFactsWidget.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.techfacts.app.widget
+        INFOPLIST_FILE: TechFactsWidget/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
